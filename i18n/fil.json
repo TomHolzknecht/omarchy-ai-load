@@ -1,0 +1,11 @@
+{
+  "title": "Mga naka-load na AI model",
+  "usage": "Memorya ng GPU: %1 sa %2 GB ang gamit",
+  "legend": "Mga model %1 · Iba pa %2 · Libre %3 GB",
+  "missing": "Hindi mabasa ang memorya ng GPU",
+  "loading": "Sinusuri…",
+  "error": "Hindi mabasa ang listahan ng mga model",
+  "none": "Walang naka-load na model",
+  "unclear": "Hindi tiyak kung GPU o CPU",
+  "other": "Ibang programa"
+}

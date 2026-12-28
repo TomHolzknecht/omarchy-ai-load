@@ -1,0 +1,11 @@
+{
+  "title": "Załadowane modele AI",
+  "usage": "Pamięć GPU: zajęte %1 z %2 GB",
+  "legend": "Modele %1 · Inne %2 · Wolne %3 GB",
+  "missing": "Nie można odczytać pamięci GPU",
+  "loading": "Sprawdzanie…",
+  "error": "Nie można odczytać listy modeli",
+  "none": "Brak załadowanych modeli",
+  "unclear": "GPU czy CPU, niejasne",
+  "other": "Inny program"
+}

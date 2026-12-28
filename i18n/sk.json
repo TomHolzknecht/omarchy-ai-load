@@ -1,0 +1,11 @@
+{
+  "title": "Načítané modely AI",
+  "usage": "Pamäť GPU: využité %1 z %2 GB",
+  "legend": "Modely %1 · Ostatné %2 · Voľné %3 GB",
+  "missing": "Pamäť GPU sa nedá prečítať",
+  "loading": "Zisťuje sa…",
+  "error": "Zoznam modelov sa nedá prečítať",
+  "none": "Žiadne načítané modely",
+  "unclear": "GPU alebo CPU, nejasné",
+  "other": "Iný program"
+}

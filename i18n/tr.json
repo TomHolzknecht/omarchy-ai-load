@@ -1,0 +1,11 @@
+{
+  "title": "Yüklü yapay zekâ modelleri",
+  "usage": "GPU belleği: %1 / %2 GB kullanılıyor",
+  "legend": "Modeller %1 · Diğer %2 · Boş %3 GB",
+  "missing": "GPU belleği okunamadı",
+  "loading": "Denetleniyor…",
+  "error": "Model listesi okunamadı",
+  "none": "Yüklü model yok",
+  "unclear": "GPU mu CPU mu belirsiz",
+  "other": "Başka program"
+}

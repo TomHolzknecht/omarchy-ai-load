@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.tomholzknecht.loaded-models",
+  "name": "Loaded Models",
+  "version": "1.0.0",
+  "author": "TomHolzknecht",
+  "license": "MIT",
+  "description": "Shows which AI models are loaded and whether each runs on the GPU, the CPU or both: Voxtype, LM Studio and llama.cpp",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": { "displayName": "Loaded Models", "description": "Shows which AI models are loaded and whether each runs on the GPU, the CPU or both: Voxtype, LM Studio and llama.cpp", "category": "Tools", "allowMultiple": false, "defaultSection": "right" }
+}

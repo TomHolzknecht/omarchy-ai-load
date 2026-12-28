@@ -1,0 +1,11 @@
+{
+  "title": "Yuklangan AI modellari",
+  "usage": "GPU xotirasi: %2 GB dan %1 band",
+  "legend": "Modellar %1 · Boshqa %2 · Boʻsh %3 GB",
+  "missing": "GPU xotirasini oʻqib boʻlmadi",
+  "loading": "Tekshirilmoqda…",
+  "error": "Modellar roʻyxatini oʻqib boʻlmadi",
+  "none": "Yuklangan model yoʻq",
+  "unclear": "GPU yoki CPU, noaniq",
+  "other": "Boshqa dastur"
+}

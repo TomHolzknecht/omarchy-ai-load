@@ -1,0 +1,11 @@
+{
+  "title": "Modelos de IA cargados",
+  "usage": "Memoria de la GPU: %1 de %2 GB en uso",
+  "legend": "Modelos %1 · Otros %2 · Libre %3 GB",
+  "missing": "No se pudo leer la memoria de la GPU",
+  "loading": "Revisando…",
+  "error": "No se pudo leer la lista de modelos",
+  "none": "No hay modelos cargados",
+  "unclear": "GPU o CPU, no está claro",
+  "other": "Otro programa"
+}

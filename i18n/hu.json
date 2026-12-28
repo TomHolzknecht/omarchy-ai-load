@@ -1,0 +1,11 @@
+{
+  "title": "Betöltött AI-modellek",
+  "usage": "GPU-memória: %1 / %2 GB használatban",
+  "legend": "Modellek %1 · Egyéb %2 · Szabad %3 GB",
+  "missing": "A GPU-memória nem olvasható",
+  "loading": "Ellenőrzés…",
+  "error": "A modellek listája nem olvasható",
+  "none": "Nincs betöltött modell",
+  "unclear": "GPU vagy CPU, nem egyértelmű",
+  "other": "Más program"
+}

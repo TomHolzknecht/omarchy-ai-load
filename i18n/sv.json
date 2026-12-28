@@ -1,0 +1,11 @@
+{
+  "title": "Inlästa AI-modeller",
+  "usage": "GPU-minne: %1 av %2 GB används",
+  "legend": "Modeller %1 · Övrigt %2 · Ledigt %3 GB",
+  "missing": "GPU-minnet kunde inte läsas",
+  "loading": "Kontrollerar…",
+  "error": "Modellistan kunde inte läsas",
+  "none": "Inga modeller inlästa",
+  "unclear": "GPU eller CPU, oklart",
+  "other": "Annat program"
+}

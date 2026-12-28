@@ -1,0 +1,11 @@
+{
+  "title": "Įkelti DI modeliai",
+  "usage": "GPU atmintis: naudojama %1 iš %2 GB",
+  "legend": "Modeliai %1 · Kita %2 · Laisva %3 GB",
+  "missing": "Nepavyko nuskaityti GPU atminties",
+  "loading": "Tikrinama…",
+  "error": "Nepavyko nuskaityti modelių sąrašo",
+  "none": "Nėra įkeltų modelių",
+  "unclear": "GPU ar CPU, neaišku",
+  "other": "Kita programa"
+}

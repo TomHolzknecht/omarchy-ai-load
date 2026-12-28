@@ -1,0 +1,11 @@
+{
+  "title": "Model AI yang dimuat",
+  "usage": "Memori GPU: %1 dari %2 GB terpakai",
+  "legend": "Model %1 · Lainnya %2 · Kosong %3 GB",
+  "missing": "Memori GPU tidak dapat dibaca",
+  "loading": "Memeriksa…",
+  "error": "Daftar model tidak dapat dibaca",
+  "none": "Tidak ada model yang dimuat",
+  "unclear": "GPU atau CPU, tidak jelas",
+  "other": "Program lain"
+}

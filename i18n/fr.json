@@ -1,0 +1,13 @@
+{
+  "title": "Modèles d’IA chargés",
+  "usage": "Mémoire GPU : %1 sur %2 Go utilisés",
+  "legend": "Modèles %1 · Autres %2 · Libre %3 Go",
+  "missing": "Impossible de lire la mémoire GPU",
+  "loading": "Vérification…",
+  "error": "Impossible de lire la liste des modèles",
+  "none": "Aucun modèle chargé",
+  "unclear": "GPU ou CPU, incertain",
+  "other": "Autre programme",
+  "size": "%1 Go",
+  "size.split": "%1 Go GPU + %2 Go RAM"
+}

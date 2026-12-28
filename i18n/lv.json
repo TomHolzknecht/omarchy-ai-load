@@ -1,0 +1,11 @@
+{
+  "title": "Ielādētie MI modeļi",
+  "usage": "GPU atmiņa: izmantoti %1 no %2 GB",
+  "legend": "Modeļi %1 · Cits %2 · Brīvs %3 GB",
+  "missing": "Neizdevās nolasīt GPU atmiņu",
+  "loading": "Pārbauda…",
+  "error": "Neizdevās nolasīt modeļu sarakstu",
+  "none": "Nav ielādētu modeļu",
+  "unclear": "GPU vai CPU, neskaidrs",
+  "other": "Cita programma"
+}

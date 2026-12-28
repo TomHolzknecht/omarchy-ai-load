@@ -1,0 +1,11 @@
+{
+  "title": "Modele AI încărcate",
+  "usage": "Memorie GPU: %1 din %2 GB folosiți",
+  "legend": "Modele %1 · Altele %2 · Liber %3 GB",
+  "missing": "Memoria GPU nu a putut fi citită",
+  "loading": "Se verifică…",
+  "error": "Lista de modele nu a putut fi citită",
+  "none": "Niciun model încărcat",
+  "unclear": "GPU sau CPU, neclar",
+  "other": "Alt program"
+}

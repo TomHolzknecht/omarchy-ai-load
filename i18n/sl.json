@@ -1,0 +1,11 @@
+{
+  "title": "Naloženi modeli UI",
+  "usage": "Pomnilnik GPU: v uporabi %1 od %2 GB",
+  "legend": "Modeli %1 · Drugo %2 · Prosto %3 GB",
+  "missing": "Pomnilnika GPU ni mogoče prebrati",
+  "loading": "Preverjanje…",
+  "error": "Seznama modelov ni mogoče prebrati",
+  "none": "Ni naloženih modelov",
+  "unclear": "GPU ali CPU, nejasno",
+  "other": "Drug program"
+}

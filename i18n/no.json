@@ -1,0 +1,11 @@
+{
+  "title": "Innlastede KI-modeller",
+  "usage": "GPU-minne: %1 av %2 GB i bruk",
+  "legend": "Modeller %1 · Annet %2 · Ledig %3 GB",
+  "missing": "GPU-minnet kunne ikke leses",
+  "loading": "Sjekker…",
+  "error": "Modellisten kunne ikke leses",
+  "none": "Ingen modeller lastet inn",
+  "unclear": "GPU eller CPU, uklart",
+  "other": "Annet program"
+}

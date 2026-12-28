@@ -1,0 +1,11 @@
+{
+  "title": "Hlaðin gervigreindarlíkön",
+  "usage": "GPU-minni: %1 af %2 GB í notkun",
+  "legend": "Líkön %1 · Annað %2 · Laust %3 GB",
+  "missing": "Ekki tókst að lesa GPU-minni",
+  "loading": "Athuga…",
+  "error": "Ekki tókst að lesa listann yfir líkön",
+  "none": "Engin líkön hlaðin",
+  "unclear": "GPU eða CPU, óljóst",
+  "other": "Annað forrit"
+}
