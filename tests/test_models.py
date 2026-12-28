@@ -9,7 +9,7 @@ import models
 GB = 1024 ** 3
 
 
-def snapshot(procs, apps="", lms="[]", sizes=None):
+def snapshot(procs, apps="", lms="[]", sizes=None, ollama=None):
     def run(*cmd):
         if "--query-gpu=memory.used,memory.total" in cmd:
             return "5000, 12288\n"
@@ -17,6 +17,7 @@ def snapshot(procs, apps="", lms="[]", sizes=None):
     out = io.StringIO()
     with mock.patch.object(models, "run", run), mock.patch.object(models, "processes", lambda: iter(procs)), \
             mock.patch.object(models, "ram", lambda pid: 100), mock.patch.object(models, "size", lambda p: (sizes or {}).get(p, 0)), \
+            mock.patch.object(models, "ollama_models", lambda: ollama), \
             mock.patch.object(models.Path, "exists", lambda self: True), contextlib.redirect_stdout(out):
         models.main()
     return out.getvalue()
@@ -60,6 +61,24 @@ class Listing(unittest.TestCase):
     def test_python_is_listed_but_a_browser_is_not(self):
         procs = [(3, ["/usr/bin/python3.14", "main.py"]), (4, ["/usr/lib/chromium/chromium --type=gpu-process"])]
         self.assertEqual([m["app"] for m in json.loads(snapshot(procs, "3, 900\n4, 900\n"))["models"]], ["python3.14"])
+
+    runner = (6, ["/usr/lib/ollama/llama-server", "--model", "/var/lib/ollama/blobs/sha256-ab12", "--port", "4000"])
+
+    def test_ollama_reports_its_own_models(self):
+        answer = [{"app": "Ollama", "name": "qwen3:8b", "vram": 3000, "ram": 2000}]
+        found = json.loads(snapshot([(5, ["/usr/bin/ollama", "serve"]), self.runner], "6, 3100\n", ollama=answer))["models"]
+        self.assertEqual([(m["name"], m["where"]) for m in found], [("qwen3:8b", "split")])
+
+    def test_ollama_without_an_answer_shows_no_checksum(self):
+        found = json.loads(snapshot([(5, ["/usr/bin/ollama", "serve"]), self.runner], "6, 3100\n"))["models"]
+        self.assertEqual([(m["app"], m["name"]) for m in found], [("Ollama", "")])
+
+    def test_ollama_answer_is_read(self):
+        reply = json.dumps({"models": [{"name": "a:1", "size": 5 * GB, "size_vram": 5 * GB}, {"name": "b:1", "size": GB}]}).encode()
+        with mock.patch.object(models.urllib.request.OpenerDirector, "open", return_value=io.BytesIO(reply)):
+            self.assertEqual([(m["name"], m["vram"], m["ram"]) for m in models.ollama_models()], [("a:1", 5120, 0), ("b:1", 0, 1024)])
+        with mock.patch.object(models.urllib.request.OpenerDirector, "open", return_value=io.BytesIO(b"[]")):
+            self.assertIsNone(models.ollama_models())
 
 
 class Languages(unittest.TestCase):

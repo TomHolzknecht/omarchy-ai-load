@@ -6,6 +6,6 @@
   "loading": "Ellenőrzés…",
   "error": "A modellek listája nem olvasható",
   "none": "Nincs betöltött modell",
-  "unclear": "GPU vagy CPU, nem egyértelmű",
+  "unclear": "GPU vagy CPU, kérdéses",
   "other": "Más program"
 }

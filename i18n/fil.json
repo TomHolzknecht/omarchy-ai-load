@@ -6,6 +6,6 @@
   "loading": "Sinusuri…",
   "error": "Hindi mabasa ang listahan ng mga model",
   "none": "Walang naka-load na model",
-  "unclear": "Hindi tiyak kung GPU o CPU",
+  "unclear": "GPU o CPU, di-tiyak",
   "other": "Ibang programa"
 }
