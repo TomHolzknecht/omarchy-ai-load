@@ -1,0 +1,11 @@
+{
+  "title": "Učitani AI modeli",
+  "usage": "Memorija GPU-a: zauzeto %1 od %2 GB",
+  "legend": "Modeli %1 · Ostalo %2 · Slobodno %3 GB",
+  "missing": "Memoriju GPU-a nije moguće pročitati",
+  "loading": "Provjera…",
+  "error": "Popis modela nije moguće pročitati",
+  "none": "Nema učitanih modela",
+  "unclear": "GPU ili CPU, nejasno",
+  "other": "Drugi program"
+}

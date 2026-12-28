@@ -1,0 +1,13 @@
+{
+  "title": "Loaded AI models",
+  "usage": "GPU memory: %1 of %2 GB used",
+  "legend": "Models %1 · Other %2 · Free %3 GB",
+  "missing": "GPU memory could not be read",
+  "loading": "Checking…",
+  "error": "The model list could not be read",
+  "none": "No models loaded",
+  "unclear": "GPU or CPU unclear",
+  "other": "Other program",
+  "size": "%1 GB",
+  "size.split": "%1 GB GPU + %2 GB RAM"
+}

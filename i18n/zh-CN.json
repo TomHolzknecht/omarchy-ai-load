@@ -1,0 +1,11 @@
+{
+  "title": "已加载的 AI 模型",
+  "usage": "GPU 显存：已用 %1 / %2 GB",
+  "legend": "模型 %1 · 其他 %2 · 空闲 %3 GB",
+  "missing": "无法读取 GPU 显存",
+  "loading": "正在检查…",
+  "error": "无法读取模型列表",
+  "none": "没有已加载的模型",
+  "unclear": "GPU 或 CPU 不明确",
+  "other": "其他程序"
+}

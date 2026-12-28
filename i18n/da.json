@@ -1,0 +1,11 @@
+{
+  "title": "Indlæste AI-modeller",
+  "usage": "GPU-hukommelse: %1 af %2 GB i brug",
+  "legend": "Modeller %1 · Andet %2 · Ledigt %3 GB",
+  "missing": "GPU-hukommelsen kunne ikke læses",
+  "loading": "Tjekker…",
+  "error": "Modellisten kunne ikke læses",
+  "none": "Ingen modeller indlæst",
+  "unclear": "GPU eller CPU, uklart",
+  "other": "Andet program"
+}

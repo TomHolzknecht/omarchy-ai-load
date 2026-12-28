@@ -1,0 +1,11 @@
+{
+  "title": "Samhlacha AI lódáilte",
+  "usage": "Cuimhne GPU: %1 as %2 GB in úsáid",
+  "legend": "Samhlacha %1 · Eile %2 · Saor %3 GB",
+  "missing": "Níorbh fhéidir cuimhne an GPU a léamh",
+  "loading": "Á sheiceáil…",
+  "error": "Níorbh fhéidir liosta na samhlacha a léamh",
+  "none": "Níl aon samhail lódáilte",
+  "unclear": "GPU nó CPU, níl sé soiléir",
+  "other": "Clár eile"
+}

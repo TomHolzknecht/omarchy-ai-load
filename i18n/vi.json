@@ -1,0 +1,11 @@
+{
+  "title": "Mô hình AI đã tải",
+  "usage": "Bộ nhớ GPU: đang dùng %1 trên %2 GB",
+  "legend": "Mô hình %1 · Khác %2 · Trống %3 GB",
+  "missing": "Không đọc được bộ nhớ GPU",
+  "loading": "Đang kiểm tra…",
+  "error": "Không đọc được danh sách mô hình",
+  "none": "Chưa tải mô hình nào",
+  "unclear": "GPU hay CPU, chưa rõ",
+  "other": "Chương trình khác"
+}

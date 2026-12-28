@@ -1,0 +1,11 @@
+{
+  "title": "로드된 AI 모델",
+  "usage": "GPU 메모리: %2 GB 중 %1 사용",
+  "legend": "모델 %1 · 기타 %2 · 여유 %3 GB",
+  "missing": "GPU 메모리를 읽을 수 없습니다",
+  "loading": "확인 중…",
+  "error": "모델 목록을 읽을 수 없습니다",
+  "none": "로드된 모델 없음",
+  "unclear": "GPU인지 CPU인지 불명확",
+  "other": "다른 프로그램"
+}

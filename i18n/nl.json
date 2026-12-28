@@ -1,0 +1,11 @@
+{
+  "title": "Geladen AI-modellen",
+  "usage": "GPU-geheugen: %1 van %2 GB in gebruik",
+  "legend": "Modellen %1 · Overig %2 · Vrij %3 GB",
+  "missing": "GPU-geheugen kon niet worden gelezen",
+  "loading": "Controleren…",
+  "error": "De lijst met modellen kon niet worden gelezen",
+  "none": "Geen modellen geladen",
+  "unclear": "GPU of CPU, onduidelijk",
+  "other": "Ander programma"
+}

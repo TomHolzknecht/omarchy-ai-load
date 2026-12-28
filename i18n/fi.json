@@ -1,0 +1,11 @@
+{
+  "title": "Ladatut tekoälymallit",
+  "usage": "GPU-muisti: %1 / %2 GB käytössä",
+  "legend": "Mallit %1 · Muut %2 · Vapaana %3 GB",
+  "missing": "GPU-muistia ei voitu lukea",
+  "loading": "Tarkistetaan…",
+  "error": "Malliluetteloa ei voitu lukea",
+  "none": "Ei ladattuja malleja",
+  "unclear": "GPU vai CPU, epäselvää",
+  "other": "Muu ohjelma"
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Geladene KI-Modelle",
+  "usage": "Grafikspeicher: %1 von %2 GB belegt",
+  "legend": "Modelle %1 · Übriges %2 · Frei %3 GB",
+  "missing": "Grafikspeicher nicht lesbar",
+  "loading": "Wird geprüft …",
+  "error": "Die Modellliste ist nicht lesbar",
+  "none": "Keine Modelle geladen",
+  "unclear": "GPU oder CPU unklar",
+  "other": "Anderes Programm"
+}

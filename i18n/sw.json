@@ -1,0 +1,11 @@
+{
+  "title": "Modeli za AI zilizopakiwa",
+  "usage": "Kumbukumbu ya GPU: %1 kati ya %2 GB inatumika",
+  "legend": "Modeli %1 · Nyingine %2 · Wazi %3 GB",
+  "missing": "Kumbukumbu ya GPU haikuweza kusomwa",
+  "loading": "Inakagua…",
+  "error": "Orodha ya modeli haikuweza kusomwa",
+  "none": "Hakuna modeli zilizopakiwa",
+  "unclear": "GPU au CPU, haijulikani",
+  "other": "Programu nyingine"
+}

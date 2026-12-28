@@ -1,0 +1,11 @@
+{
+  "title": "Laaditud tehisintellekti mudelid",
+  "usage": "GPU mälu: kasutusel %1 / %2 GB",
+  "legend": "Mudelid %1 · Muu %2 · Vaba %3 GB",
+  "missing": "GPU mälu ei saanud lugeda",
+  "loading": "Kontrollimine…",
+  "error": "Mudelite loendit ei saanud lugeda",
+  "none": "Ühtegi mudelit pole laaditud",
+  "unclear": "GPU või CPU, ebaselge",
+  "other": "Muu programm"
+}
