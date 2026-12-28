@@ -1,10 +1,10 @@
 #!/usr/bin/python3
-"""Prints the loaded AI models as JSON: Voxtype workers, LM Studio models, other CUDA programs.
+"""Prints the loaded AI models as JSON: Voxtype workers, LM Studio, Ollama and llama.cpp models, Python programs on the GPU.
 
-Reads process lists only and changes nothing. Command lines can hold API keys,
+Only reads and changes nothing. Command lines can hold API keys,
 so only the model options are taken from them and nothing else is printed.
 """
-import json, os, subprocess
+import json, os, subprocess, urllib.request
 from pathlib import Path
 
 LMS = Path.home() / ".lmstudio/bin/lms"
@@ -18,14 +18,24 @@ def run(*cmd):
         return ""
 
 
+def ollama_models():
+    """Its command lines name models only by checksum, so its own API is asked."""
+    try:
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open("http://127.0.0.1:11434/api/ps", timeout=2) as reply:
+            return [{"app": "Ollama", "name": str(m.get("name") or "?")[:80],
+                     "vram": int(m.get("size_vram") or 0) // MIB,
+                     "ram": max(0, int(m.get("size") or 0) - int(m.get("size_vram") or 0)) // MIB}
+                    for m in json.loads(reply.read(MIB))["models"][:20]]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return None
+
+
 def processes():
-    uid = os.getuid()
     for entry in Path("/proc").iterdir():
         if not entry.name.isdigit():
             continue
         try:
-            if entry.stat().st_uid != uid:
-                continue
             args = (entry / "cmdline").read_bytes().decode(errors="replace").split("\0")
         except OSError:
             continue
@@ -80,7 +90,7 @@ def main():
         except ValueError:
             pass
 
-    models, servers, seen, studio = [], [], set(), False
+    models, servers, seen, studio, ollama = [], [], set(), False, False
 
     def add(app, name, where, pid):
         seen.add(pid)
@@ -107,6 +117,8 @@ def main():
                             "app": "Ollama" if "/ollama/" in args[0] else "llama.cpp"})
         elif exe == "lm-studio" or exe.startswith("lm-studio."):
             studio = True
+        elif exe == "ollama":
+            ollama = True
 
     # Asked only while LM Studio runs, because the command could start it.
     listed = []
@@ -127,9 +139,16 @@ def main():
             # Embedding models run in a helper that does not name its model.
             models.append({"app": "LM Studio", "name": name[:80], "where": "unknown",
                            "vram": 0, "ram": 0})
+    answer = ollama_models() if ollama else None
+    for model in answer or []:
+        model["where"] = "cpu" if not model["vram"] else "split" if model["ram"] else "gpu"
+        models.append(model)
     for server in servers:
+        if server["app"] == "Ollama" and answer is not None:
+            continue
         if server["pid"] not in seen:
-            add("LM Studio" if server["studio"] else server["app"], os.path.basename(server["path"]).removesuffix(".gguf") or "?",
+            name = os.path.basename(server["path"]).removesuffix(".gguf")
+            add("LM Studio" if server["studio"] else server["app"], "" if name.startswith("sha256-") else name or "?",
                 place(vram.get(server["pid"], 0), server["size"]), server["pid"])
     unclear = [m for m in models if m["where"] == "unknown" and not m["vram"]]
     names = {pid: os.path.basename(args[0].split(" ")[0]) for pid, args in procs}

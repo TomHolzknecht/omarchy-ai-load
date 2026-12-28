@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import Quickshell.Io
 import qs.Commons
@@ -7,8 +9,9 @@ import qs.Ui
 BarWidget {
   id: root
   moduleName: "io.github.tomholzknecht.loaded-models"
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // Fills the bar's thickness and takes one icon slot along it, on every edge.
+  implicitWidth: vertical ? barSize : button.implicitWidth
+  implicitHeight: vertical ? button.implicitHeight : barSize
 
   property bool popupOpen: false
   property var snapshot: null
@@ -23,15 +26,14 @@ BarWidget {
 
   function apply(text) {
     try {
-      var parsed = JSON.parse(text)
-      snapshot = parsed
+      snapshot = JSON.parse(text)
       failed = false
     } catch (e) {
       failed = true
     }
   }
 
-  Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
+  Commons.Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
 
   Process {
     id: reader
@@ -65,6 +67,9 @@ BarWidget {
     color: Commons.Color.popups.text
     font.family: Style.font.family
     font.pixelSize: Style.font.body
+    // Set explicitly so that model names follow the card in right-to-left languages.
+    horizontalAlignment: Text.AlignLeft
+    wrapMode: elide === Text.ElideNone ? Text.Wrap : Text.NoWrap
   }
 
   PopupCard {
@@ -82,6 +87,7 @@ BarWidget {
       spacing: Style.space(10)
 
       PlainText {
+        width: parent.width
         text: strings.t("title")
         font.pixelSize: Style.font.subtitle
         font.bold: true
@@ -93,6 +99,7 @@ BarWidget {
         visible: root.snapshot !== null
 
         PlainText {
+          width: parent.width
           text: root.gpu ? strings.t("usage").arg(root.gigabytes(root.gpu.used)).arg(root.gigabytes(root.gpu.total)) : strings.t("missing")
         }
         Rectangle {
@@ -103,12 +110,14 @@ BarWidget {
           color: Util.alpha(Commons.Color.popups.text, 0.15)
           // Everything in use, with the models' share drawn over it.
           Rectangle {
+            anchors.left: parent.left
             width: root.gpu ? parent.width * Math.min(1, root.gpu.used / Math.max(1, root.gpu.total)) : 0
             height: parent.height
             radius: parent.radius
             color: Util.alpha(Commons.Color.popups.text, 0.45)
           }
           Rectangle {
+            anchors.left: parent.left
             width: root.gpu ? parent.width * Math.min(1, root.modelMemory / Math.max(1, root.gpu.total)) : 0
             height: parent.height
             radius: parent.radius
@@ -116,6 +125,7 @@ BarWidget {
           }
         }
         PlainText {
+          width: parent.width
           visible: root.gpu !== null
           opacity: 0.65
           font.pixelSize: Style.font.caption
@@ -126,6 +136,7 @@ BarWidget {
       }
 
       PlainText {
+        width: parent.width
         visible: root.failed || root.models.length === 0
         text: root.failed ? strings.t("error") : root.snapshot === null ? strings.t("loading") : strings.t("none")
       }

@@ -6,6 +6,6 @@
   "loading": "Verificando…",
   "error": "Não foi possível ler a lista de modelos",
   "none": "Nenhum modelo carregado",
-  "unclear": "GPU ou CPU, não está claro",
+  "unclear": "GPU ou CPU, incerto",
   "other": "Outro programa"
 }
